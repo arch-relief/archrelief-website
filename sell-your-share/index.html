@@ -667,7 +667,7 @@ dialog.legal::backdrop{background:rgba(22,41,74,.55)}
 <script>
 (function(){
   var header=document.querySelector('.site-header');
-  function onScroll(){header.classList.toggle('scrolled',window.scrollY>60)}
+  var isScrolled=false;function onScroll(){var y=window.scrollY;if(!isScrolled&&y>90){isScrolled=true;header.classList.add('scrolled')}else if(isScrolled&&y<20){isScrolled=false;header.classList.remove('scrolled')}}
   onScroll();window.addEventListener('scroll',onScroll,{passive:true});
 
   // Mobile menu
